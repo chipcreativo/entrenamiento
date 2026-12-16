@@ -25,12 +25,13 @@
    COLOUR white or near-black ground; plate red, blue and yellow carry sessions A, B, C; plate green means the load goes up
    TYPE Barlow Condensed for names and numbers, Barlow for text
    LAYOUT laptop: plates left, cycle right, one 760px column of cards; phone: plates, cycle, cards stacked, rest timer pinned below */
-:root{color-scheme:light;--bg:#fff;--panel:#f2f3f5;--card:#fff;--field:#fff;--line:#d8dce1;--ink:#121518;--mute:#5a626b;--hub:#e7eaed;--red:#d1202b;--blue:#1c5cc0;--yellow:#f2b600;--green:#17763a;--red-t:#c11d27;--blue-t:#1c5cc0;--yel-t:#7a5800;--on-red:#fff;--on-blue:#fff;--on-yellow:#121518;--s:var(--red);--s-ink:var(--on-red);--s-text:var(--red-t)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e1012;--panel:#181b1f;--card:#15181b;--field:#0e1012;--line:#2c3238;--ink:#eceef0;--mute:#9ba4ad;--hub:#d8dce0;--red:#ff4d56;--blue:#5c9cff;--yellow:#ffc62e;--green:#56ca76;--red-t:#ff6f76;--blue-t:#86b4ff;--yel-t:#ffc62e;--on-red:#0e1012;--on-blue:#0e1012;--on-yellow:#0e1012}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0e1012;--panel:#181b1f;--card:#15181b;--field:#0e1012;--line:#2c3238;--ink:#eceef0;--mute:#9ba4ad;--hub:#d8dce0;--red:#ff4d56;--blue:#5c9cff;--yellow:#ffc62e;--green:#56ca76;--red-t:#ff6f76;--blue-t:#86b4ff;--yel-t:#ffc62e;--on-red:#0e1012;--on-blue:#0e1012;--on-yellow:#0e1012}
+:root{color-scheme:light;--bg:#fff;--panel:#f2f3f5;--card:#fff;--field:#fff;--line:#d8dce1;--ink:#121518;--mute:#5a626b;--hub:#e7eaed;--red:#d1202b;--blue:#1c5cc0;--yellow:#f2b600;--green:#17763a;--on-green:#fff;--red-t:#c11d27;--blue-t:#1c5cc0;--yel-t:#7a5800;--on-red:#fff;--on-blue:#fff;--on-yellow:#121518;--s:var(--red);--s-ink:var(--on-red);--s-text:var(--red-t)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e1012;--panel:#181b1f;--card:#15181b;--field:#0e1012;--line:#2c3238;--ink:#eceef0;--mute:#9ba4ad;--hub:#d8dce0;--red:#ff4d56;--blue:#5c9cff;--yellow:#ffc62e;--green:#56ca76;--on-green:#0e1012;--red-t:#ff6f76;--blue-t:#86b4ff;--yel-t:#ffc62e;--on-red:#0e1012;--on-blue:#0e1012;--on-yellow:#0e1012}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1012;--panel:#181b1f;--card:#15181b;--field:#0e1012;--line:#2c3238;--ink:#eceef0;--mute:#9ba4ad;--hub:#d8dce0;--red:#ff4d56;--blue:#5c9cff;--yellow:#ffc62e;--green:#56ca76;--on-green:#0e1012;--red-t:#ff6f76;--blue-t:#86b4ff;--yel-t:#ffc62e;--on-red:#0e1012;--on-blue:#0e1012;--on-yellow:#0e1012}
 .sA{--s:var(--red);--s-ink:var(--on-red);--s-text:var(--red-t)}
 .sB{--s:var(--blue);--s-ink:var(--on-blue);--s-text:var(--blue-t)}
 .sC{--s:var(--yellow);--s-ink:var(--on-yellow);--s-text:var(--yel-t)}
+.sX{--s:var(--green);--s-ink:var(--on-green);--s-text:var(--green)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
@@ -52,13 +53,14 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .tabs button[aria-current=page]{color:var(--ink);border-bottom-color:var(--s)}
 .rack{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;padding:18px 0 10px}
 .plates{display:flex;align-items:flex-end;gap:6px}
-.pl{display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;padding:4px 6px;border-radius:14px;color:var(--ink);font:inherit;cursor:pointer}
-.pl svg{display:block;width:58px;height:58px;transition:width .15s,height .15s}
-.pl[aria-pressed=true] svg{width:80px;height:80px;filter:drop-shadow(0 3px 0 color-mix(in srgb,var(--ink) 22%,transparent))}
+.pl{display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;padding:4px 5px;border-radius:14px;color:var(--ink);font:inherit;cursor:pointer}
+.pl svg{display:block;width:54px;height:54px;transition:width .15s,height .15s}
+.pl[aria-pressed=true] svg{width:74px;height:74px;filter:drop-shadow(0 3px 0 color-mix(in srgb,var(--ink) 22%,transparent))}
 .pl small{font-size:14px;color:var(--mute)}
 .pl[aria-pressed=true] small{color:var(--ink);font-weight:600}
 .pl em{font-style:normal;font-size:12px;font-weight:600;color:var(--mute);min-height:18px}
 .pl.today em{color:var(--ink)}
+@media (max-width:359px){.brand h1{font-size:23px}.pl{padding:4px 3px}.pl svg{width:48px;height:48px}.pl[aria-pressed=true] svg{width:62px;height:62px}}
 .cyc{flex:1 1 230px;max-width:340px}
 .cyc-t{margin:0 0 6px;font-size:14px;color:var(--mute)}
 .cyc-t b{color:var(--ink);font:700 19px/1 "Barlow Condensed",sans-serif;margin-right:4px}
@@ -130,7 +132,7 @@ select{height:46px;border:1px solid var(--line);border-radius:10px;background:va
 .tA{background:var(--red);color:var(--on-red)}
 .tB{background:var(--blue);color:var(--on-blue)}
 .tC{background:var(--yellow);color:var(--on-yellow)}
-.tX{background:var(--panel);color:var(--mute);border:1px solid var(--line)}
+.tX{background:var(--green);color:var(--on-green);font-size:14px}
 .hist ul{list-style:none;margin:8px 0 0;padding:0;font-size:15px}
 .hist li{padding:5px 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px}
 .hist li span{color:var(--mute)}
@@ -151,6 +153,7 @@ select{height:46px;border:1px solid var(--line);border-radius:10px;background:va
 .plan-s .ti{color:var(--mute);font-size:15px}
 .plan-l{list-style:none;margin:0;padding:0;font-size:15px}
 .plan-l li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;padding:6px 0;border-top:1px solid var(--line)}
+.plan-l.cw{margin-top:14px}
 .plan-l li b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 :focus-visible{outline:2px solid var(--s-text);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -179,6 +182,7 @@ const LETTERS = ['A', 'B', 'C'];
 const REST_TXT = {150: '2–3 min', 120: '2 min', 90: '90 s', 60: '60 s', 45: '45 s'};
 const INC_TXT = {placa: 'Subí a la placa siguiente.', mancuerna: 'Pasá a la mancuerna siguiente.', disco: 'Pasá al disco siguiente.', banda: 'Pasá a una banda más dura.', lastre: 'Sumá peso, un disco o una mancuerna, o hacé la bajada más lenta.', lento: 'Hacelo más lento, con 3 segundos en cada repetición.'};
 const CARDIO = ['Elíptico', 'Bici', 'Cinta en pendiente', 'Escaladora', 'Caminata'];
+const HEART = '<path d="M50 58.5C44 54 40.5 50.5 40.5 46.6c0-3 2.3-5.1 5-5.1 1.9 0 3.5 1.1 4.5 2.7 1-1.6 2.6-2.7 4.5-2.7 2.7 0 5 2.1 5 5.1 0 3.9-3.5 7.4-9.5 11.9z" fill="#121518"/>';
 const V = (id, name, gear, inc, extra) => ({id, name, gear, inc, extra});
 
 const PLAN = {
@@ -225,7 +229,7 @@ for (const L of LETTERS) for (const sl of PLAN[L].slots) for (const it of sl.ite
 
 /* ---------- state ---------- */
 const store = {mode: 'loading', logs: new Map(), notes: new Map(), settings: {}};
-const state = {view: 'entrenar', sel: null, editId: null, draft: null, pendingRender: false};
+const state = {view: 'entrenar', sel: null, editId: null, draft: null, pendingRender: false, cardio: false};
 let saveTimer = null, errState = null;
 const ready = () => store.mode === 'local';
 const notesReady = ready, setReady = ready;
@@ -403,9 +407,10 @@ function requestRender() { if (focusedField()) state.pendingRender = true; else 
 
 /* ---------- views ---------- */
 function plateSvg(L) {
-  const col = {A: 'var(--red)', B: 'var(--blue)', C: 'var(--yellow)'}[L];
+  const col = {A: 'var(--red)', B: 'var(--blue)', C: 'var(--yellow)', X: 'var(--green)'}[L];
+  const mark = L === 'X' ? HEART : `<text x="50" y="51" text-anchor="middle" dominant-baseline="central" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="28" fill="#121518">${L}</text>`;
   const w = document.createElement('span');
-  w.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" fill="${col}"/><circle cx="50" cy="50" r="45" fill="none" stroke="#000" stroke-opacity=".2" stroke-width="1.5"/><circle cx="50" cy="50" r="35" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="3"/><circle cx="50" cy="50" r="22" fill="var(--hub)" stroke="#000" stroke-opacity=".25" stroke-width="2"/><text x="50" y="51" text-anchor="middle" dominant-baseline="central" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="28" fill="#121518">${L}</text></svg>`;
+  w.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" fill="${col}"/><circle cx="50" cy="50" r="45" fill="none" stroke="#000" stroke-opacity=".2" stroke-width="1.5"/><circle cx="50" cy="50" r="35" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="3"/><circle cx="50" cy="50" r="22" fill="var(--hub)" stroke="#000" stroke-opacity=".25" stroke-width="2"/>${mark}</svg>`;
   return w.firstChild;
 }
 function cycleStrip(pos) {
@@ -414,7 +419,29 @@ function cycleStrip(pos) {
     h('ol', {class: 'cyc-bar', 'aria-hidden': 'true'}, [1, 2, 3, 4, 5].map(i => h('li', {class: i < pos ? 'past' : i === pos ? 'now' : null, text: i === 5 ? 'Desc.' : String(i)}))));
 }
 
+function platesEl(L, sug) {
+  const go = fn => () => { if (saveTimer) flushSave(); state.editId = null; state.draft = null; fn(); render(); window.scrollTo(0, 0); };
+  return h('div', {class: 'plates', role: 'group', 'aria-label': 'Sesión'},
+    LETTERS.map(x => h('button', {type: 'button', class: 'pl' + (x === sug && !state.editId ? ' today' : ''), 'aria-pressed': String(x === L), 'aria-label': `Sesión ${x}, ${PLAN[x].day}`,
+      onclick: go(() => { state.cardio = false; state.sel = x; })},
+      plateSvg(x), h('small', {text: PLAN[x].d}), h('em', {text: x === sug && !state.editId ? 'Toca hoy' : ' '}))),
+    h('button', {type: 'button', class: 'pl', 'aria-pressed': String(L === 'X'), 'aria-label': 'Cardio, en días sin pesas',
+      onclick: go(() => { state.cardio = true; })},
+      plateSvg('X'), h('small', {text: 'Cardio'}), h('em', {text: ' '})));
+}
+
+function viewCardio() {
+  const f = document.createDocumentFragment();
+  f.append(h('section', {class: 'rack'}, platesEl('X', suggested()), cycleStrip(cycleWeek(today()))));
+  f.append(h('h2', {class: 'sesh', text: 'Cardio'}));
+  f.append(h('p', {class: 'meta', text: 'Va aparte, en dos días sin pesas por semana. Entre 20 y 30 minutos, a un ritmo en el que puedas hablar.'}));
+  if (!ready()) f.append(h('div', {class: 'note', text: 'Cargando tus registros…'}));
+  f.append(cardioCard());
+  return f;
+}
+
 function viewTrain() {
+  if (state.cardio && !state.editId) return viewCardio();
   syncDraft();
   const L = curL(), P = PLAN[L], d = state.draft, sug = suggested();
   const date = d ? d.date : today();
@@ -423,11 +450,7 @@ function viewTrain() {
   const cur = d ? {id: d.id, date: d.date, t0: d.t0 || Date.now()} : {id: null, date, t0: Infinity};
   const f = document.createDocumentFragment();
 
-  const plates = h('div', {class: 'plates', role: 'group', 'aria-label': 'Sesión'}, LETTERS.map(x =>
-    h('button', {type: 'button', class: 'pl' + (x === sug && !state.editId ? ' today' : ''), 'aria-pressed': String(x === L), 'aria-label': `Sesión ${x}, ${PLAN[x].day}`,
-      onclick: () => { if (saveTimer) flushSave(); state.editId = null; state.sel = x; state.draft = null; render(); window.scrollTo(0, 0); }},
-      plateSvg(x), h('small', {text: PLAN[x].d}), h('em', {text: x === sug && !state.editId ? 'Toca hoy' : ' '}))));
-  f.append(h('section', {class: 'rack'}, plates, cycleStrip(wk)));
+  f.append(h('section', {class: 'rack'}, platesEl(L, sug), cycleStrip(wk)));
 
   const n = P.slots.filter(s => !s.opt).length;
   f.append(h('h2', {class: 'sesh', text: P.title}));
@@ -462,7 +485,6 @@ function viewTrain() {
     render(); window.scrollTo(0, 0);
   });
   f.append(fin);
-  if (!state.editId) f.append(cardioCard());
   return f;
 }
 
@@ -562,7 +584,8 @@ function setRow(sl, it, v, i, set, pre, o, dis) {
 
 function cardioCard() {
   const wk = mondayOf(today());
-  const n = [...store.logs.values()].filter(l => l && l.kind === 'cardio' && isDate(l.date) && mondayOf(l.date) === wk).length;
+  const done = [...store.logs.values()].filter(l => l && l.kind === 'cardio' && isDate(l.date) && mondayOf(l.date) === wk).sort(sortDesc);
+  const n = done.length;
   const sel = h('select', {id: 'cardio-m', 'aria-label': 'Máquina de cardio'}, CARDIO.map(c => h('option', {value: c, text: c})));
   const min = h('input', {type: 'text', inputmode: 'numeric', id: 'cardio-min', value: '30', 'aria-label': 'Minutos'});
   const form = h('form', {class: 'cf'}, sel, h('label', {class: 'mins'}, min, h('span', {text: 'min'})), h('button', {type: 'submit', class: 'btn', text: 'Anotar', disabled: !ready()}));
@@ -575,8 +598,10 @@ function cardioCard() {
     store.logs.set(id, doc); putLog(id, doc);
     toast(`Cardio anotado: ${sel.value}, ${m} min`); render();
   });
-  return h('section', {class: 'ex cardio'}, h('h3', {text: 'Cardio'}),
-    h('p', {text: `Esta semana llevás ${n} de 2. Entre 20 y 30 minutos, a un ritmo en el que puedas hablar.`}), form);
+  const card = h('section', {class: 'ex cardio'}, h('h3', {text: 'Esta semana'}),
+    h('p', {text: n >= 2 ? `Llevás ${n}. Ya cumpliste las 2 de la semana.` : `Llevás ${n} de 2.`}), form);
+  if (n) card.append(h('ul', {class: 'plan-l cw'}, done.map(l => h('li', {}, h('span', {text: dayTxt(l.date)}), h('b', {text: `${String(l.m || '')}, ${Math.round(+l.min) || 0} min`})))));
+  return card;
 }
 
 function viewHist() {
@@ -602,7 +627,7 @@ function viewHist() {
 function histItem(l) {
   const art = h('article', {class: 'hist'});
   if (l.kind === 'cardio') {
-    art.append(h('div', {class: 'hist-h'}, h('span', {class: 'tag tX', 'aria-hidden': 'true'}), h('b', {text: dayTxt(l.date)}), h('span', {class: 'hs', text: `Cardio, ${String(l.m || '')}, ${Math.round(+l.min) || 0} min`})));
+    art.append(h('div', {class: 'hist-h'}, h('span', {class: 'tag tX', 'aria-hidden': 'true', text: '♥'}), h('b', {text: dayTxt(l.date)}), h('span', {class: 'hs', text: `Cardio, ${String(l.m || '')}, ${Math.round(+l.min) || 0} min`})));
   } else {
     const n = countSets(l), dur = l.done && l.t1 && l.t0 ? Math.max(1, Math.round((l.t1 - l.t0) / 60000)) : null;
     const st = l.done ? `${n} series${dur ? ` en ${dur} min` : ''}` : `${n} series, ${l.date === today() ? 'en curso' : 'sin terminar'}`;
@@ -621,7 +646,7 @@ function histItem(l) {
   const acts = h('div', {class: 'acts'});
   const dis = !ready();
   if (l.kind === 'ses') acts.append(h('button', {type: 'button', class: 'lnk', text: 'Editar', disabled: dis, onclick: () => {
-    if (saveTimer) flushSave(); state.editId = l.id; state.draft = null; state.view = 'entrenar'; render(); window.scrollTo(0, 0);
+    if (saveTimer) flushSave(); state.editId = l.id; state.cardio = false; state.draft = null; state.view = 'entrenar'; render(); window.scrollTo(0, 0);
   }}));
   acts.append(h('button', {type: 'button', class: 'lnk danger', text: 'Borrar', disabled: dis, onclick: () => {
     acts.replaceChildren(h('span', {text: '¿Borrar este registro?'}),
@@ -675,13 +700,13 @@ function viewPlan() {
   const f = document.createDocumentFragment();
   f.append(h('h2', {class: 'pg', text: 'Tu plan'}));
   f.append(h('section', {class: 'box'}, h('h3', {text: 'Cómo está armado'}),
-    h('p', {text: 'Tres sesiones por semana de unos 60 minutos. Cada una tiene piernas y glúteos, dos ejercicios de abdomen y cintura, y dos de hombros, espalda o brazos.'}),
+    h('p', {text: 'Tres sesiones de pesas por semana de unos 60 minutos, más dos días de cardio aparte. Cada sesión tiene piernas y glúteos, dos ejercicios de abdomen y cintura, y dos de hombros, espalda o brazos.'}),
     h('ul', {class: 'rules'},
       h('li', {text: 'Piernas y glúteos van primero y se llevan la mayor parte del trabajo.'}),
       h('li', {text: 'Abdomen y cintura se trabajan con ejercicios que afirman sin agrandar. No hay flexiones laterales con peso, que son las que pueden ensanchar la cintura.'}),
       h('li', {text: 'Hombros, espalda y brazos llevan pocas series. Alcanza para darles forma y mejorar la postura sin que crezcan. No hay ejercicios de pecho.'}))));
   const wk = h('section', {class: 'box'}, h('h3', {text: 'La semana'}),
-    h('p', {text: 'Lunes A, miércoles B y viernes C. Si se te corre un día, seguí el orden A, B, C y dejá al menos un día libre entre sesiones.'}));
+    h('p', {text: 'Lunes A, miércoles B y viernes C. Si se te corre un día, seguí el orden A, B, C y dejá al menos un día libre entre sesiones. El cardio va aparte, en dos días sin pesas.'}));
   for (const L of LETTERS) {
     const P = PLAN[L];
     wk.append(h('p', {class: 'plan-s'}, h('span', {class: 'tag t' + L, text: L}), h('b', {text: cap(P.day)}), h('span', {class: 'ti', text: P.title})));
@@ -690,6 +715,8 @@ function viewPlan() {
       ul.append(h('li', {}, h('span', {text: (sl.opt ? 'Opcional: ' : '') + it.v[0].name}), h('b', {text: `${it.sets} × ${rng(it)}${it.per ? ' ' + it.per : ''}`})));
     wk.append(ul);
   }
+  wk.append(h('p', {class: 'plan-s'}, h('span', {class: 'tag tX', text: '♥'}), h('b', {text: 'Cardio'}), h('span', {class: 'ti', text: 'aparte, en dos días sin pesas'})));
+  wk.append(h('ul', {class: 'plan-l'}, h('li', {}, h('span', {text: 'Elíptico, bici, cinta en pendiente, escaladora o caminata'}), h('b', {text: '20–30 min'}))));
   f.append(wk);
   f.append(h('section', {class: 'box'}, h('h3', {text: 'Cómo progresar'}),
     h('ul', {class: 'rules'},
@@ -703,7 +730,7 @@ function viewPlan() {
     h('ul', {class: 'rules'},
       h('li', {text: 'Tonificar es ganar algo de músculo sin sumar grasa. Por eso los pesos tienen que subir con el tiempo: pesas muy livianas con muchas repeticiones no tonifican más.'}),
       h('li', {text: 'Comé suficiente y sumá proteína en cada comida. Comer poco le juega en contra a la firmeza.'}),
-      h('li', {text: 'Cardio dos veces por semana, de 20 a 30 minutos, a un ritmo en el que puedas hablar. No hace falta más.'}),
+      h('li', {text: 'Cardio dos veces por semana, en días sin pesas, de 20 a 30 minutos y a un ritmo en el que puedas hablar. No hace falta más.'}),
       h('li', {text: 'Los cambios se empiezan a ver entre las 8 y las 12 semanas. Lo que más cuenta es no cortar.'}))));
   return f;
 }
@@ -756,8 +783,7 @@ function importData(file) {
 }
 
 function render() {
-  const L = curL();
-  document.body.className = 's' + L;
+  document.body.className = state.cardio && !state.editId ? 'sX' : 's' + curL();
   document.querySelectorAll('.tabs button').forEach(b => { if (b.dataset.v === state.view) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   $('#view').replaceChildren(state.view === 'historial' ? viewHist() : state.view === 'plan' ? viewPlan() : state.view === 'ajustes' ? viewSet() : viewTrain());
   state.pendingRender = false;
